@@ -1,0 +1,28 @@
+# 개인정보가 포함된 자료 (주민등록번호, 주소, 전화번호, 서명 등)
+*.[pP][dD][fF]
+
+# 원본 사진: 웹용으로 변환한 public/images/ 파일만 올린다
+/SURI.jpg
+/AI 강사의 미니멀한 히어로 배너.png
+
+# 기획 문서: 배포하지 않는다
+/요구사항명세서.md
+/기술명세서.md
+/wireframe.png
+
+# 문서 원본이 새로 추가될 경우를 대비
+*.hwp
+*.hwpx
+*.doc
+*.docx
+
+# 비밀값, 로컬 설정
+.env
+.env.*
+.vercel/
+.vscode/
+
+# 운영체제 파일
+.DS_Store
+Thumbs.db
+desktop.ini

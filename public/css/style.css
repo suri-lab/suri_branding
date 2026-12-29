@@ -1,0 +1,335 @@
+:root {
+  --accent: #086c62;
+  --accent-dark: #06544c;
+  --hero-bg: #e1ecea;
+  --surface: #edf2f6;
+  --border: #c5d1d4;
+  --text: #142335;
+  --error: #b3261e;
+  --page: #ffffff;
+
+  --gutter: 16px;
+  --section-gap: 56px;
+  --radius: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  width: calc(100% - var(--gutter) * 2);
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* 버튼 */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--accent-dark);
+}
+
+.button[aria-disabled="true"] {
+  background: #56656f;
+  cursor: progress;
+}
+
+.button-wide {
+  width: 100%;
+}
+
+/* 브랜드명 */
+.brand {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+
+.brand-name {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* 한 문장 소개 */
+.hero {
+  margin-top: 24px;
+  overflow: hidden;
+  background: var(--hero-bg);
+  border-radius: var(--radius);
+}
+
+.hero-text {
+  padding: 40px 20px 32px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.hero em {
+  color: var(--accent);
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.hero-line {
+  display: block;
+  width: 72px;
+  height: 2px;
+  margin: 24px auto;
+  background: var(--accent);
+}
+
+.hero-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* 전문 분야, 경력, 서비스 */
+.cards {
+  display: grid;
+  gap: 16px;
+  margin-top: var(--section-gap);
+}
+
+.card {
+  min-width: 0;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.card h2,
+.contact h2 {
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.card-list {
+  margin-top: 16px;
+  list-style: none;
+}
+
+.card-list li + li {
+  margin-top: 12px;
+}
+
+.career strong {
+  display: block;
+}
+
+/* 이메일 문의 */
+.contact {
+  margin-block: var(--section-gap);
+  padding: 24px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  scroll-margin-top: 16px;
+}
+
+.field {
+  margin-top: 20px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.field-error {
+  color: var(--error);
+}
+
+.field-error:not(:empty) {
+  margin-top: 6px;
+}
+
+.trap {
+  display: none;
+}
+
+.notice {
+  margin-block: 20px;
+}
+
+.form-status:not(:empty) {
+  margin-top: 16px;
+  font-weight: 700;
+}
+
+.form-status.is-error {
+  color: var(--error);
+}
+
+.form-status.is-success {
+  color: var(--accent);
+}
+
+.direct {
+  margin-top: 20px;
+}
+
+.email {
+  overflow-wrap: anywhere;
+}
+
+/* 하단 정보 */
+.footer {
+  padding-block: 32px;
+  background: var(--text);
+  color: #ffffff;
+}
+
+/* PC 배치 */
+@media (min-width: 768px) {
+  :root {
+    --gutter: 24px;
+    --section-gap: 96px;
+  }
+
+  .brand {
+    margin-top: 24px;
+    padding-inline: 24px;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 420px;
+    margin-top: 0;
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+
+  .hero-text {
+    position: relative;
+    z-index: 1;
+    width: 50%;
+    padding: 40px 0 40px 24px;
+    text-align: left;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+
+  .hero-line {
+    margin-inline: 0;
+  }
+
+  .hero-image img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+    object-position: right top;
+  }
+
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .contact {
+    padding: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    min-height: 480px;
+  }
+
+  .hero-text {
+    padding-left: 48px;
+  }
+
+  .hero h1 {
+    font-size: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
